@@ -1,0 +1,68 @@
+/* Charts Panel Styles */
+
+.chartsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.chartsGrid > *:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+  .chartsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .chartsGrid > *:last-child {
+    grid-column: auto;
+  }
+}
+
+/* Chart Card */
+
+.chartCard {
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow 0.2s, background-color 0.25s, border-color 0.25s;
+}
+
+.chartCard:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.chartBody {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.doughnutBody {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .chartCard {
+    padding: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .chartBody,
+  .doughnutBody {
+    max-width: 100%;
+  }
+
+  .doughnutBody {
+    max-width: 280px;
+  }
+}

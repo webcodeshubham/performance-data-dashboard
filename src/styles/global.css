@@ -1,0 +1,263 @@
+/**
+ * Global Styles
+ * -------------
+ * Base reset, typography, and theme variables.
+ * Component-specific styles live in CSS Modules.
+ *
+ * THEMING STRATEGY:
+ * All colors are defined as CSS custom properties (variables).
+ * The light theme is the default (:root).
+ * The dark theme is activated via [data-theme="dark"] on <html>.
+ * CSS Modules inherit these variables automatically — no JS needed.
+ */
+
+/* ── Theme Variables: Light (default) ──────────────────────────── */
+
+:root {
+  /* Page */
+  --color-bg-page: #f1f5f9;
+  --color-text-primary: #1e293b;
+  --color-text-secondary: #64748b;
+  --color-text-muted: #94a3b8;
+  --color-text-heading: #0f172a;
+  --color-text-body: #334155;
+  --color-text-table-header: #475569;
+
+  /* Surfaces */
+  --color-bg-card: #ffffff;
+  --color-bg-surface: #f8fafc;
+  --color-bg-input: #ffffff;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-input: #cbd5e1;
+  --color-border-subtle: #f1f5f9;
+
+  /* Interactive */
+  --color-accent: #3b82f6;
+  --color-accent-hover: #2563eb;
+  --color-accent-ring: rgba(59, 130, 246, 0.12);
+  --color-row-hover: #eff6ff;
+
+  /* Table rows */
+  --color-row-even: #ffffff;
+  --color-row-odd: #f8fafc;
+
+  /* Header cell hover */
+  --color-header-hover: #e2e8f0;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Badge */
+  --color-badge-bg: #f0fdf4;
+  --color-badge-text: #16a34a;
+  --color-badge-border: #bbf7d0;
+
+  /* Danger / clear */
+  --color-danger: #ef4444;
+  --color-danger-border: #fecaca;
+  --color-danger-bg-hover: #fef2f2;
+
+  /* Charts */
+  --color-chart-title: #1e293b;
+  --color-chart-tooltip-bg: #1e293b;
+  --color-chart-grid: #f1f5f9;
+  --color-chart-tick: #64748b;
+  --color-chart-tick-axis: #334155;
+  --color-chart-legend: #334155;
+  --color-chart-doughnut-border: #ffffff;
+
+  /* Scrollbar */
+  --color-scrollbar-track: #f1f5f9;
+  --color-scrollbar-thumb: #cbd5e1;
+  --color-scrollbar-thumb-hover: #94a3b8;
+
+  /* Selection */
+  --color-selection-bg: rgba(59, 130, 246, 0.2);
+  --color-selection-text: #1e293b;
+
+  /* Spinner */
+  --color-spinner-track: #e2e8f0;
+
+  /* Disabled */
+  --color-button-disabled-opacity: 0.4;
+
+  /* Transition speed for theme change */
+  --theme-transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ── Theme Variables: Dark ─────────────────────────────────────── */
+
+[data-theme="dark"] {
+  /* Page */
+  --color-bg-page: #0f172a;
+  --color-text-primary: #e2e8f0;
+  --color-text-secondary: #94a3b8;
+  --color-text-muted: #64748b;
+  --color-text-heading: #f1f5f9;
+  --color-text-body: #cbd5e1;
+  --color-text-table-header: #94a3b8;
+
+  /* Surfaces */
+  --color-bg-card: #1e293b;
+  --color-bg-surface: #1a2332;
+  --color-bg-input: #1e293b;
+
+  /* Borders */
+  --color-border: #334155;
+  --color-border-input: #475569;
+  --color-border-subtle: #1e293b;
+
+  /* Interactive */
+  --color-accent: #60a5fa;
+  --color-accent-hover: #3b82f6;
+  --color-accent-ring: rgba(96, 165, 250, 0.2);
+  --color-row-hover: rgba(59, 130, 246, 0.1);
+
+  /* Table rows */
+  --color-row-even: #1e293b;
+  --color-row-odd: #1a2332;
+
+  /* Header cell hover */
+  --color-header-hover: #334155;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+  /* Badge */
+  --color-badge-bg: rgba(16, 185, 129, 0.1);
+  --color-badge-text: #34d399;
+  --color-badge-border: rgba(16, 185, 129, 0.25);
+
+  /* Danger / clear */
+  --color-danger: #f87171;
+  --color-danger-border: rgba(248, 113, 113, 0.3);
+  --color-danger-bg-hover: rgba(248, 113, 113, 0.1);
+
+  /* Charts */
+  --color-chart-title: #e2e8f0;
+  --color-chart-tooltip-bg: #334155;
+  --color-chart-grid: #1e293b;
+  --color-chart-tick: #94a3b8;
+  --color-chart-tick-axis: #cbd5e1;
+  --color-chart-legend: #cbd5e1;
+  --color-chart-doughnut-border: #1e293b;
+
+  /* Scrollbar */
+  --color-scrollbar-track: #1e293b;
+  --color-scrollbar-thumb: #475569;
+  --color-scrollbar-thumb-hover: #64748b;
+
+  /* Selection */
+  --color-selection-bg: rgba(96, 165, 250, 0.3);
+  --color-selection-text: #f1f5f9;
+
+  /* Spinner */
+  --color-spinner-track: #334155;
+}
+
+/* ── Reset ─────────────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+body {
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-page);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: var(--theme-transition);
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.3;
+}
+
+/* ── Forms ─────────────────────────────────────────────────────── */
+
+input,
+select,
+button,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-scrollbar-track);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-scrollbar-thumb);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-scrollbar-thumb-hover);
+}
+
+/* ── Selection ─────────────────────────────────────────────────── */
+
+::selection {
+  background: var(--color-selection-bg);
+  color: var(--color-selection-text);
+}
+
+/* ── Focus ─────────────────────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Transitions ───────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

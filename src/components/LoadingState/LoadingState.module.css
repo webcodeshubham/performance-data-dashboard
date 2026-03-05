@@ -1,0 +1,148 @@
+/* Loading State Styles */
+
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+}
+
+.spinner {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.5rem;
+}
+
+.spinnerRing {
+  width: 56px;
+  height: 56px;
+  border: 4px solid var(--color-spinner-track);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loadingMessage {
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--theme-transition);
+}
+
+/* Error State */
+
+.errorContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 200px);
+  text-align: center;
+  padding: 2rem;
+}
+
+.errorIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.errorTitle {
+  color: var(--color-text-primary);
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  transition: var(--theme-transition);
+}
+
+.errorMessage {
+  color: var(--color-danger);
+  font-size: 0.9rem;
+  margin: 0 0 1.5rem;
+  max-width: 400px;
+}
+
+.retryButton {
+  padding: 0.6rem 1.5rem;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.retryButton:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Empty State */
+
+.emptyContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  min-height: 250px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.emptyTitle {
+  color: var(--color-text-primary);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  transition: var(--theme-transition);
+}
+
+.emptySuggestion {
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+  transition: var(--theme-transition);
+}
+
+/* ── Responsive: 768px ── */
+
+@media (max-width: 768px) {
+  .loadingContainer,
+  .errorContainer {
+    min-height: calc(100vh - 150px);
+  }
+
+  .spinner,
+  .spinnerRing {
+    width: 44px;
+    height: 44px;
+  }
+
+  .emptyContainer {
+    padding: 2.5rem 1rem;
+    min-height: 200px;
+  }
+
+  .errorTitle,
+  .emptyTitle {
+    font-size: 1.05rem;
+  }
+
+  .loadingMessage,
+  .errorMessage,
+  .emptySuggestion {
+    font-size: 0.82rem;
+  }
+}

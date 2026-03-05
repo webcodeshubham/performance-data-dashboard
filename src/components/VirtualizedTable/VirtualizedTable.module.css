@@ -1,0 +1,130 @@
+/* VirtualizedTable Styles */
+
+.tableContainer {
+  background: var(--color-bg-card);
+  border-radius: 0px;
+  border: 1px solid var(--color-border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: var(--shadow-sm);
+  transition: var(--theme-transition);
+}
+
+@media (max-width: 768px) {
+  .tableContainer {
+    /* border-radius: 8px; */
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  min-width: 700px;
+  background: var(--color-bg-surface);
+  border-bottom: 2px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  transition: var(--theme-transition);
+}
+
+.headerCell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  height: 48px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-table-header);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  user-select: none;
+  transition: background 0.15s, color 0.15s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.headerCell:hover {
+  background: var(--color-header-hover);
+  color: var(--color-text-primary);
+}
+
+.headerCell:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+.sortIcon {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.sortIconActive {
+  font-size: 0.85rem;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+
+/* Rows */
+
+.row {
+  display: flex;
+  align-items: center;
+  min-width: 700px;
+  border-bottom: 1px solid var(--color-border-subtle);
+  transition: background 0.1s;
+}
+
+.row:hover {
+  background: var(--color-row-hover) !important;
+}
+
+.rowEven {
+  background: var(--color-row-even);
+}
+
+.rowOdd {
+  background: var(--color-row-odd);
+}
+
+/* Cells */
+
+.cell {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 100%;
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .header {
+    min-width: 520px;
+  }
+
+  .headerCell {
+    padding: 0 8px;
+    height: 42px;
+    font-size: 0.72rem;
+  }
+
+  .row {
+    min-width: 520px;
+  }
+
+  .cell {
+    padding: 0 8px;
+    font-size: 0.8rem;
+  }
+}

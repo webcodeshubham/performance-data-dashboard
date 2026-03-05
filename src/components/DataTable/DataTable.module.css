@@ -1,0 +1,261 @@
+/* DataTable Wrapper Styles */
+
+.dataTableWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+/* Table Info Bar */
+
+.tableInfo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-bg-surface);
+  border-radius: 12px 12px 0 0;
+  border: 1px solid var(--color-border);
+  border-bottom: none;
+  transition: var(--theme-transition);
+}
+
+.recordCount {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  transition: var(--theme-transition);
+}
+
+.sortInfo {
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  transition: var(--theme-transition);
+}
+
+.sortInfo strong {
+  color: var(--color-accent);
+}
+
+/* Pagination Bar */
+
+.paginationBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--color-bg-surface);
+  border-radius: 0 0 12px 12px;
+  border: 1px solid var(--color-border);
+  border-top: none;
+  transition: var(--theme-transition);
+}
+
+.paginationInfo {
+  font-size: 0.825rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: var(--theme-transition);
+}
+
+.paginationControls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.pageSizeLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.825rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: var(--theme-transition);
+}
+
+.pageSizeSelect {
+  padding: 0.3rem 0.5rem;
+  border: 1px solid var(--color-border-input);
+  border-radius: 6px;
+  font-size: 0.825rem;
+  color: var(--color-text-body);
+  background: var(--color-bg-input);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.25s, color 0.25s;
+}
+
+.pageSizeSelect:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px var(--color-accent-ring);
+}
+
+.pageButtons {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.pageButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  background: var(--color-bg-card);
+  color: var(--color-text-body);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pageButton svg {
+  flex-shrink: 0;
+}
+
+.pageButton:hover:not(:disabled) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.pageButton:disabled {
+  opacity: var(--color-button-disabled-opacity);
+  cursor: not-allowed;
+}
+
+.pageIndicator {
+  font-size: 0.825rem;
+  color: var(--color-text-body);
+  font-weight: 500;
+  padding: 0 0.5rem;
+  white-space: nowrap;
+  transition: var(--theme-transition);
+}
+
+/* ── Responsive: 768px ── */
+
+@media (max-width: 768px) {
+  .tableInfo {
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .recordCount {
+    font-size: 0.8rem;
+  }
+
+  .sortInfo {
+    font-size: 0.72rem;
+  }
+
+  .paginationBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    padding: 0.6rem 0.75rem;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .paginationInfo {
+    text-align: center;
+    font-size: 0.75rem;
+  }
+
+  .paginationControls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem;
+  }
+
+  .pageButton {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+  }
+
+  .pageButton svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .pageIndicator {
+    font-size: 0.75rem;
+    padding: 0 0.3rem;
+  }
+
+  .pageSizeLabel {
+    font-size: 0.75rem;
+  }
+
+  .pageSizeSelect {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.4rem;
+  }
+}
+
+/* ── Responsive: 480px ── */
+
+@media (max-width: 480px) {
+  .tableInfo {
+    padding: 0.5rem 0.6rem;
+    border-radius: 8px 8px 0 0;
+  }
+
+  .recordCount {
+    font-size: 0.75rem;
+  }
+
+  .sortInfo {
+    font-size: 0.68rem;
+  }
+
+  .paginationBar {
+    padding: 0.5rem 0.6rem;
+    gap: 0.5rem;
+    border-radius: 0 0 8px 8px;
+  }
+
+  .paginationInfo {
+    font-size: 0.7rem;
+  }
+
+  .paginationControls {
+    gap: 0.4rem;
+  }
+
+  .pageButtons {
+    gap: 0.25rem;
+  }
+
+  .pageButton {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+  }
+
+  .pageButton svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pageIndicator {
+    font-size: 0.7rem;
+    padding: 0 0.2rem;
+  }
+
+  .pageSizeLabel {
+    font-size: 0.7rem;
+  }
+
+  .pageSizeSelect {
+    font-size: 0.7rem;
+  }
+}

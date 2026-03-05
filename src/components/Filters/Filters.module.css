@@ -1,0 +1,221 @@
+/* Filter Panel Styles */
+
+.filterPanel {
+  background: var(--color-bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: var(--theme-transition);
+  overflow: hidden;
+}
+
+.filterHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filterTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0;
+  transition: var(--theme-transition);
+}
+
+.clearButton {
+  padding: 0.35rem 0.85rem;
+  background: none;
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.clearButton:hover {
+  background: var(--color-danger-bg-hover);
+  border-color: var(--color-danger);
+}
+
+/* Filter Grid */
+
+.filterGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.filterLabel {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  transition: var(--theme-transition);
+}
+
+/* Search Input */
+
+.searchWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 10px;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.75rem 0.55rem 2rem;
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  background: var(--color-bg-input);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.25s, color 0.25s;
+}
+
+.searchInput:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-ring);
+}
+
+.searchInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+/* Select */
+
+.filterSelect {
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  background: var(--color-bg-input);
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.25s, color 0.25s;
+}
+
+.filterSelect:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-ring);
+}
+
+/* Price Range */
+
+.priceRange {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.priceInput {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--color-border-input);
+  border-radius: 8px;
+  font-size: 0.875rem;
+  color: var(--color-text-body);
+  background: var(--color-bg-input);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s, background-color 0.25s, color 0.25s;
+}
+
+.priceInput:focus {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-ring);
+}
+
+.priceInput::placeholder {
+  color: var(--color-text-muted);
+}
+
+.priceSeparator {
+  color: var(--color-text-muted);
+  font-weight: 500;
+  flex-shrink: 0;
+}
+
+/* Results count */
+
+.resultsCount {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  font-weight: 500;
+  transition: var(--theme-transition);
+}
+
+/* ── Responsive: 768px ── */
+
+@media (max-width: 768px) {
+  .filterPanel {
+    padding: 0.85rem;
+    border-radius: 10px;
+  }
+
+  .filterHeader {
+    margin-bottom: 0.75rem;
+  }
+
+  .filterGrid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .searchInput,
+  .filterSelect,
+  .priceInput {
+    font-size: 0.85rem;
+    padding: 0.5rem 0.65rem;
+  }
+
+  .searchInput {
+    padding-left: 1.85rem;
+  }
+
+  .filterLabel {
+    font-size: 0.72rem;
+  }
+
+  .clearButton {
+    padding: 0.3rem 0.65rem;
+    font-size: 0.75rem;
+  }
+
+  .resultsCount {
+    margin-top: 0.6rem;
+    padding-top: 0.5rem;
+    font-size: 0.75rem;
+  }
+}

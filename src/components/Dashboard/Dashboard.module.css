@@ -140,11 +140,10 @@
   background: var(--color-bg-surface);
   border-color: var(--color-accent);
   color: var(--color-accent);
-  transform: rotate(15deg);
 }
 
 .themeToggle:active {
-  transform: rotate(15deg) scale(0.95);
+  transform: scale(0.95);
 }
 
 @media (max-width: 768px) {
